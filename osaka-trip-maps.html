@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大阪4日 每日動線地圖（12/19–12/22）</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;margin:0;padding:12px;background:#fafafa;color:#222}
+  h1{font-size:20px;margin:4px 0 2px}
+  h2{font-size:17px;margin:18px 0 6px}
+  .sub{color:#666;font-size:13px;margin:0 0 8px}
+  .map{height:340px;border-radius:10px;border:1px solid #ddd}
+  .legend{font-size:13px;line-height:1.9;margin:6px 0 0}
+  .num{display:inline-block;width:20px;height:20px;border-radius:50%;color:#fff;text-align:center;line-height:20px;font-size:12px;font-weight:700;margin-right:4px;vertical-align:-4px}
+  .pin{background:transparent;border:none}
+  .pin div{width:24px;height:24px;border-radius:50%;color:#fff;font-weight:700;font-size:13px;text-align:center;line-height:24px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+  .pin.pending div{background:#fff !important;border:2px dashed #888;color:#555}
+</style>
+</head>
+<body>
+<h1>大阪 4 日・每日動線地圖</h1>
+<p class="sub">2026/12/19（六）– 12/22（二）｜每天一種顏色，數字是造訪順序，點標記可看時間</p>
+
+<h2 style="color:#d43d2a">Day 1・12/19（六）京都日間</h2>
+<div id="map1a" class="map"></div>
+<div class="legend" id="legend1a"></div>
+
+<h2 style="color:#d43d2a">Day 1・12/19（六）大阪晚上</h2>
+<div id="map1b" class="map"></div>
+<div class="legend" id="legend1b"></div>
+
+<h2 style="color:#1f6fb2">Day 2・12/20（日）梅田 → USJ</h2>
+<div id="map2" class="map"></div>
+<div class="legend" id="legend2"></div>
+
+<h2 style="color:#1e8449">Day 3・12/21（一）USJ 全天</h2>
+<div id="map3" class="map"></div>
+<div class="legend" id="legend3"></div>
+
+<h2 style="color:#7d3c98">Day 4・12/22（二）天王寺・阿倍野 → 機場</h2>
+<div id="map4" class="map"></div>
+<div class="legend" id="legend4"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+function build(id, legendId, color, stops){
+  var map = L.map(id);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+  var pts = [], html = '';
+  stops.forEach(function(s, i){
+    var n = i + 1;
+    var icon = L.divIcon({className:'pin' + (s.pending ? ' pending' : ''), html:'<div style="background:' + color + '">' + n + '</div>', iconSize:[24,24], iconAnchor:[12,12]});
+    L.marker(s.p, {icon:icon}).addTo(map).bindPopup('<b>' + n + '. ' + s.t + '</b><br>' + s.d);
+    pts.push(s.p);
+    html += '<div><span class="num" style="background:' + (s.pending ? '#888' : color) + '">' + n + '</span>' + s.t + '｜' + s.d + '</div>';
+  });
+  if (pts.length > 1) L.polyline(pts, {color:color, weight:3, opacity:.75}).addTo(map);
+  map.fitBounds(pts, {padding:[30,30]});
+  document.getElementById(legendId).innerHTML = html;
+}
+
+build('map1a','legend1a','#d43d2a',[
+  {p:[34.98770,135.76085], t:'京都站', d:'08:30 寄行李・出發（回程 14:40 計程車返回）'},
+  {p:[35.03757,135.77235], t:'下鴨神社・糺之森', d:'09:20–10:20 河合神社＋雜太社四季守'},
+  {p:[34.99620,135.78110], t:'三年坂・二寧坂', d:'10:50–11:50 八坂塔・寧寧之道'},
+  {p:[35.00308,135.77803], t:'八坂神社', d:'11:50–12:30'},
+  {p:[35.00300,135.77616], t:'花見小路・Miffy 點心堂祇園店', d:'接著往河原町'},
+  {p:[35.00378,135.76930], t:'四条河原町', d:'12:40–14:40 午餐 1 小時＋購物 1 小時'}
+]);
+
+build('map1b','legend1b','#d43d2a',[
+  {p:[34.70204,135.49465], t:'JR 大阪站', d:'京都搭 JR 約 30 分抵達'},
+  {p:[34.69997,135.50146], t:'APA 梅田駅塔樓', d:'約 16:00 Check-in・放行李'},
+  {p:[34.70440,135.49614], t:'UNIQLO UMEDA（LINKS UMEDA）', d:'17:20 UTme! 下單做衣服 → 20:45 取件'},
+  {p:[34.70539,135.49054], t:'梅田藍天大廈 聖誕市集', d:'18:00–20:30 晚餐＋燈光秀 19:30／20:00'}
+]);
+
+build('map2','legend2','#1f6fb2',[
+  {p:[34.69997,135.50146], t:'APA 梅田駅塔樓', d:'09:50 退房・行李寄大阪站置物櫃'},
+  {p:[34.70535,135.49462], t:'MUJI Grand Front 大阪', d:'10:00–11:20'},
+  {p:[34.69693,135.49644], t:'しゃぶ禅 梅田店（堂島）', d:'11:45 午餐・走路約 20 分'},
+  {p:[34.70798,135.49937], t:'扭蛋之森 梅田茶屋町店', d:'13:05–13:35'},
+  {p:[34.70772,135.50534], t:'POMME L’IMINAL（中崎町）', d:'待決定：13:00 才開門，上午排不進', pending:true},
+  {p:[34.70204,135.49465], t:'JR 大阪站', d:'13:55 拿行李搭 JR 去環球影城'},
+  {p:[34.66763,135.43797], t:'京阪環球塔飯店', d:'先放行李'},
+  {p:[34.66708,135.43551], t:'USJ 環球影城', d:'15:00 入園（1.5 日票）'}
+]);
+
+build('map3','legend3','#1e8449',[
+  {p:[34.66763,135.43797], t:'京阪環球塔飯店', d:'出飯店走路約 5 分到園區'},
+  {p:[34.66708,135.43551], t:'USJ 環球影城', d:'全天｜飛天翼龍時段 17:00–18:30（日本時間）'}
+]);
+
+build('map4','legend4','#7d3c98',[
+  {p:[34.66763,135.43797], t:'京阪環球塔飯店', d:'約 09:00 出發・JR 約 40 分'},
+  {p:[34.64702,135.51524], t:'天王寺站', d:'行李寄置物櫃｜回程 17:50 HARUKA 在這搭'},
+  {p:[34.64554,135.51312], t:'mont-bell 阿倍野旗艦店', d:'10:00–10:30'},
+  {p:[34.64555,135.51155], t:'阿倍野 Q’s Mall', d:'10:35–11:00 niko and...（B1）｜16:40 みそきん 也在這棟'},
+  {p:[34.64678,135.51454], t:'mont-bell 天王寺 MIO 店', d:'11:05–11:30（本館 8F）'},
+  {p:[34.64823,135.51107], t:'Tenshiba 聖誕市集', d:'12:40–16:30 彈性時段・11:00 開，白天有營業'},
+  {p:[34.64592,135.51432], t:'阿倍野 Harukas', d:'彈性時段備案'}
+]);
+</script>
+</body>
+</html>
