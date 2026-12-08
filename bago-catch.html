@@ -724,7 +724,7 @@
         </div>
       </div>
 
-      <p class="hint">在場地裡拖曳或移動，巴哥就會跟著走。</p>
+      <p class="hint">在場地裡拖曳或移動，巴哥就會跟著走。鍵盤 ← → 也可以移動。</p>
     </div>
 
     <script>
@@ -1340,6 +1340,11 @@
         window.addEventListener("keyup", function (e) {
           if (e.key === "ArrowLeft") keys.left = false;
           if (e.key === "ArrowRight") keys.right = false;
+        });
+        // if the window loses focus mid-press, a keyup can be missed — clear held keys so the pug never drifts on its own
+        window.addEventListener("blur", function () {
+          keys.left = false;
+          keys.right = false;
         });
 
         document.addEventListener("visibilitychange", function () {
