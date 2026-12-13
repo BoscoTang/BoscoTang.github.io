@@ -721,7 +721,7 @@ img{max-width:100%}
           RESERVATIONS.map(function (r) {
             var copied = copiedCode === r.code;
             return '<article class="card" aria-label="' + esc(r.name) + '"><div class="res-head"><div>' +
-              "<h2>" + esc(r.name) + '</h2><p class="res-when">' + esc(r.when) + '</p><p class="res-detail">' + esc(r.detail) + "</p>" + (r.voucher ? '<p><a href="' + r.voucher + '" download="入住憑證.pdf" style="color:var(--accent);font-weight:700">下載入住憑證 PDF</a></p>' : "") + "</div>" +
+              "<h2>" + esc(r.name) + '</h2><p class="res-when">' + esc(r.when) + '</p><p class="res-detail">' + esc(r.detail) + "</p>" + (r.voucher ? '<p><a href="#" data-voucher="' + r.id + '" style="color:var(--accent);font-weight:700">開啟入住憑證 PDF</a></p>' : "") + "</div>" +
               icon(r.icon || "ticket") + "</div>" +
               '<div class="code-row"><span class="lbl">' + esc(r.codeLabel) + '</span><span class="code tnum">' + esc(r.code) + "</span>" +
               '<button type="button" class="copy-btn" data-copy="' + esc(r.code) + '" aria-label="複製' + esc(r.name) + "的" + esc(r.codeLabel) + " " + esc(r.code) + '">' +
@@ -1017,6 +1017,19 @@ img{max-width:100%}
 
       /* ---------- global events ---------- */
       document.addEventListener("click", function (e) {
+        var vl = e.target.closest("[data-voucher]");
+        if (vl) {
+          e.preventDefault();
+          var res = RESERVATIONS.filter(function (x) { return x.id === vl.dataset.voucher; })[0];
+          if (res && res.voucher) {
+            var b64 = res.voucher.split(",")[1];
+            var bin = atob(b64); var arr = new Uint8Array(bin.length);
+            for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            var url = URL.createObjectURL(new Blob([arr], { type: "application/pdf" }));
+            window.open(url, "_blank");
+          }
+          return;
+        }
         var t = e.target.closest("[data-tab],[data-goto-tab],[data-goto-day],[data-day],[data-copy],[data-delete-item],[data-delete-expense],[data-quick-jpy],[data-retry-add],[data-retry-delete]");
         if (!t) return;
         if (t.dataset.tab) showTab(t.dataset.tab);
