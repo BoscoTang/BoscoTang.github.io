@@ -319,8 +319,7 @@ img{max-width:100%}
             {time:"18:00–20:30",title:"梅田藍天大廈聖誕市集",note:"晚餐在市集吃；燈光秀 17:00–21:30 整點與半點",kind:"sight"},
             {time:"20:45",title:"回 UNIQLO UMEDA 取件",kind:"shop",highlight:true}
           ],
-          notes:["去程航班：捷星 Jetstar GK50，12/19（六）02:30 桃園機場第1航廈起飛（台北時間）→ 06:00 抵達關西機場第1航廈（日本時間），訂票號碼 XHLVGR，機場報到截止 01:45。抵達後預計搭 HARUKA No.2：06:40 關西空港 → 08:02 京都，8 號車廂 1A，WEST QR HARUKA TICKET 關西機場→京都單程票，券號 W24362531700001，尚未啟用（當天點「立即使用」開通）。GK50 06:00 落地、06:40 發車，只有 40 分鐘要完成入境、提行李、走到 JR 關西空港站，非常緊；趕不上就用票券的「變更」改搭下一班 HARUKA（早上約每 30 分鐘一班）。Day 1 京都 08:30 開局以搭上這班、08:02 到京都為前提。",
-                 "牛舌備選（未排入正式行程）：牛たん炭火焼 吉次 バルチカ03エキウエ店，梅田 3-2-123，11:00–23:00。",
+          notes:["牛舌備選（未排入正式行程）：牛たん炭火焼 吉次 バルチカ03エキウエ店，梅田 3-2-123，11:00–23:00。",
                  "住宿：APA度假飯店大阪梅田站塔樓，預約號 1688902728669994。"] },
         { date:"2026-12-20", label:"Day 2", weekday:"日", title:"梅田購物＋USJ 入園", stay:"京阪環球塔飯店",
           stops:[
@@ -859,12 +858,7 @@ img{max-width:100%}
           '<div class="flight-info"><div class="route"><b>回程・亞洲航空 AirAsia</b><span class="no tnum">AK177</span></div>' +
           '<p class="tnum">12/22（二）20:55 關西機場起飛（日本時間）→ 23:15 抵達桃園機場（台北時間）</p>' +
           '<p class="meta">17:50 天王寺 HARUKA 約 18:25 到關西機場，距起飛約 2.5 小時，餘裕充足。</p></div>' +
-          '<label class="flight-note-lbl" for="flight-note">備註（可自己編輯）</label>' +
-          '<textarea class="field" id="flight-note" rows="3" maxlength="500" aria-label="航班備註內容" ' +
-          'placeholder="其他想記的航班事項寫在這裡">' + esc(state.flightNote) + "</textarea>" +
-          '<div class="save-row"><button type="button" class="btn-accent" id="flight-save" disabled style="min-height:2.25rem">儲存備註</button>' +
-          '<p class="form-status" id="flight-status" role="status"></p></div>' +
-          '<p class="sub" style="margin-top:.5rem">備註只存在這支手機的瀏覽器裡；記帳會同步到試算表「旅途記帳」分頁</p></section>' +
+          '</section>' +
           linksHtml();
         renderRate();
         renderExpenses();
@@ -1018,17 +1012,6 @@ img{max-width:100%}
         });
         document.getElementById("exp-amount").addEventListener("input", function (e) {
           e.target.value = e.target.value.replace(/[^\d]/g, "");
-        });
-        var note = document.getElementById("flight-note");
-        var saveBtn = document.getElementById("flight-save");
-        note.addEventListener("input", function () {
-          saveBtn.disabled = note.value === state.flightNote;
-          document.getElementById("flight-status").textContent = "";
-        });
-        saveBtn.addEventListener("click", function () {
-          state.flightNote = note.value; saveState();
-          saveBtn.disabled = true;
-          document.getElementById("flight-status").textContent = "已儲存。";
         });
       }
 
