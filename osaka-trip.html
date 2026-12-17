@@ -263,8 +263,8 @@
 
       /* Christmas LED + snow */
       .cd-led { position:relative; overflow:visible; }
-      .cd-led::before { content:""; position:absolute; top:-26px; left:-16px; width:46px; height:34px; background:radial-gradient(circle at 88% 8%, #fff 0 7px, rgba(255,255,255,0) 8px), radial-gradient(ellipse at 30% 90%, #ff5964, #d90429 70%); clip-path:polygon(2% 100%,30% 18%,62% 2%,96% 30%,82% 62%,70% 100%); border-radius:50% 50% 40% 40%; transform:rotate(-22deg); filter:drop-shadow(0 3px 3px rgba(0,0,0,.35)); z-index:2; }
-      .cd-led::after { content:""; position:absolute; top:-9px; left:-20px; width:50px; height:13px; background:radial-gradient(circle at 12px 50%, #fff 6px, transparent 7px),radial-gradient(circle at 26px 50%, #fff 6px, transparent 7px),radial-gradient(circle at 40px 50%, #fff 6px, transparent 7px),#fff; border-radius:99px; transform:rotate(-22deg); box-shadow:0 2px 4px rgba(0,0,0,.3); z-index:3; }
+      
+      
       .cd-lights { position:absolute; top:-12px; left:40px; right:8px; display:flex; justify-content:space-between; pointer-events:none; border-top:2px solid rgba(255,255,255,.55); border-radius:50%; padding-top:0; }
       .cd-lights i { width:9px; height:13px; border-radius:50% 50% 50% 50%/60% 60% 40% 40%; margin-top:3px; position:relative; animation:cdBlink 1.2s ease-in-out infinite alternate; } .cd-lights i::before{content:"";position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:4px;height:5px;background:#2d6a4f;border-radius:2px;}
       .cd-lights i:nth-child(1){background:#ff5964;box-shadow:0 0 8px #ff5964}
@@ -279,6 +279,17 @@
       .snow i { position:absolute; top:-12px; color:#fff; opacity:.9; animation:snowFall linear infinite; text-shadow:0 0 6px rgba(255,255,255,.8); }
       @keyframes snowFall { 0%{transform:translate3d(0,-12px,0) rotate(0deg)} 100%{transform:translate3d(var(--sway,20px),340px,0) rotate(320deg)} }
       .hero-body h1 { margin-top:38px !important; }
+
+      .cd-tree { position:relative; display:inline-block; width:34px; height:44px; margin-right:6px; vertical-align:middle; }
+      .cd-tree::before { content:""; position:absolute; left:50%; top:2px; transform:translateX(-50%); border-left:9px solid transparent; border-right:9px solid transparent; border-bottom:16px solid #1b7a43; filter:drop-shadow(0 0 4px rgba(46,204,113,.6)); }
+      .cd-tree::after { content:""; position:absolute; left:50%; top:13px; transform:translateX(-50%); border-left:14px solid transparent; border-right:14px solid transparent; border-bottom:20px solid #145c32; }
+      .cd-tree i { position:absolute; width:5px; height:5px; border-radius:50%; z-index:2; animation:cdBlink 1s ease-in-out infinite alternate; }
+      .cd-tree i:nth-child(1){left:15px;top:9px;background:#ffd166;box-shadow:0 0 7px #ffd166}
+      .cd-tree i:nth-child(2){left:9px;top:20px;background:#ff5964;box-shadow:0 0 7px #ff5964;animation-delay:.25s}
+      .cd-tree i:nth-child(3){left:21px;top:22px;background:#4cc9f0;box-shadow:0 0 7px #4cc9f0;animation-delay:.5s}
+      .cd-tree i:nth-child(4){left:14px;top:29px;background:#f72585;box-shadow:0 0 7px #f72585;animation-delay:.75s}
+      .cd-tree b { position:absolute; left:50%; top:-7px; transform:translateX(-50%); color:#ffd166; font-size:13px; text-shadow:0 0 8px #ffd166; z-index:3; }
+      .cd-tree u { position:absolute; left:50%; bottom:0; transform:translateX(-50%); width:7px; height:8px; background:#7f4f24; border-radius:2px; }
 </style>
   <style>
 html,body{overflow-x:hidden;max-width:100vw}
@@ -688,7 +699,7 @@ img{max-width:100%}
         var cd = countdownParts();
         var heroMain, heroNote;
         if (phase === "before") {
-          heroMain = '<span class="cd-line">距離出發 <span class="cd-led"><span class="cd-lights"><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="cd-days">' + cd.days + '</span><span class="cd-unit">天</span><span id="cd-hours">' + String(cd.hours).padStart(2,"0") + '</span>:<span id="cd-minutes">' + String(cd.minutes).padStart(2,"0") + '</span>:<span id="cd-seconds">' + String(cd.seconds).padStart(2,"0") + '</span></span></span>';
+          heroMain = '<span class="cd-line">距離出發 <span class="cd-tree"><b>★</b><i></i><i></i><i></i><i></i><u></u></span><span class="cd-led"><span class="cd-lights"><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="cd-days">' + cd.days + '</span><span class="cd-unit">天</span><span id="cd-hours">' + String(cd.hours).padStart(2,"0") + '</span>:<span id="cd-minutes">' + String(cd.minutes).padStart(2,"0") + '</span>:<span id="cd-seconds">' + String(cd.seconds).padStart(2,"0") + '</span></span></span>';
           heroNote = "12/19（六）02:30 捷星 GK50 桃園機場第1航廈起飛（台北時間），報到截止 01:45；06:00 抵達關西機場（日本時間）";
         } else if (phase === "during") {
           heroMain = esc(focus.label + "・" + focus.title);
