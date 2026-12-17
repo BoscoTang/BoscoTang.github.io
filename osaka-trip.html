@@ -263,10 +263,10 @@
 
       /* Christmas LED + snow */
       .cd-led { position:relative; overflow:visible; }
-      .cd-led::before { content:""; position:absolute; top:-14px; left:-10px; width:34px; height:22px; background:radial-gradient(circle at 85% 15%, #fff 0 5px, transparent 6px), linear-gradient(135deg,#e63946 60%,#c1121f); clip-path:polygon(0 100%,55% 0,100% 55%,88% 100%); border-radius:6px; transform:rotate(-18deg); filter:drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
-      .cd-led::after { content:""; position:absolute; top:-6px; left:-14px; width:38px; height:9px; background:#fff; border-radius:99px; transform:rotate(-18deg); box-shadow:0 1px 3px rgba(0,0,0,.3); }
-      .cd-lights { position:absolute; top:-9px; left:34px; right:6px; display:flex; justify-content:space-between; pointer-events:none; }
-      .cd-lights i { width:7px; height:7px; border-radius:50%; animation:cdBlink 1.2s ease-in-out infinite alternate; }
+      .cd-led::before { content:""; position:absolute; top:-26px; left:-16px; width:46px; height:34px; background:radial-gradient(circle at 88% 8%, #fff 0 7px, rgba(255,255,255,0) 8px), radial-gradient(ellipse at 30% 90%, #ff5964, #d90429 70%); clip-path:polygon(2% 100%,30% 18%,62% 2%,96% 30%,82% 62%,70% 100%); border-radius:50% 50% 40% 40%; transform:rotate(-22deg); filter:drop-shadow(0 3px 3px rgba(0,0,0,.35)); z-index:2; }
+      .cd-led::after { content:""; position:absolute; top:-9px; left:-20px; width:50px; height:13px; background:radial-gradient(circle at 12px 50%, #fff 6px, transparent 7px),radial-gradient(circle at 26px 50%, #fff 6px, transparent 7px),radial-gradient(circle at 40px 50%, #fff 6px, transparent 7px),#fff; border-radius:99px; transform:rotate(-22deg); box-shadow:0 2px 4px rgba(0,0,0,.3); z-index:3; }
+      .cd-lights { position:absolute; top:-12px; left:40px; right:8px; display:flex; justify-content:space-between; pointer-events:none; border-top:2px solid rgba(255,255,255,.55); border-radius:50%; padding-top:0; }
+      .cd-lights i { width:9px; height:13px; border-radius:50% 50% 50% 50%/60% 60% 40% 40%; margin-top:3px; position:relative; animation:cdBlink 1.2s ease-in-out infinite alternate; } .cd-lights i::before{content:"";position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:4px;height:5px;background:#2d6a4f;border-radius:2px;}
       .cd-lights i:nth-child(1){background:#ff5964;box-shadow:0 0 8px #ff5964}
       .cd-lights i:nth-child(2){background:#ffd166;box-shadow:0 0 8px #ffd166;animation-delay:.2s}
       .cd-lights i:nth-child(3){background:#6bf178;box-shadow:0 0 8px #6bf178;animation-delay:.4s}
@@ -1048,7 +1048,7 @@ img{max-width:100%}
           document.getElementById("exp-amount").value = "";
           expStatus("已存本機，同步到試算表中…");
           renderExpenses(); 
-      (function(){ var hero=document.querySelector(".hero"); if(!hero) return; var snow=document.createElement("div"); snow.className="snow"; var glyphs=["❄","❅","❆","•"]; for(var i=0;i<36;i++){ var f=document.createElement("i"); f.textContent=glyphs[i%4]; f.style.left=(Math.random()*100)+"%"; f.style.fontSize=(8+Math.random()*14)+"px"; f.style.animationDuration=(6+Math.random()*8)+"s"; f.style.animationDelay=(-Math.random()*10)+"s"; f.style.setProperty("--sway",(Math.random()*60-30)+"px"); f.style.opacity=(0.45+Math.random()*0.55); snow.appendChild(f);} hero.appendChild(snow); })();
+      (function(){ var hero=document.querySelector(".hero"); if(!hero) return; var snow=document.createElement("div"); snow.className="snow"; var glyphs=["❄","❅","❆","•"]; for(var i=0;i<36;i++){ var f=document.createElement("i"); f.textContent=glyphs[i%4]; f.style.left=(Math.random()*100)+"%"; f.style.fontSize=(8+Math.random()*14)+"px"; f.style.animationDuration=(6+Math.random()*8)+"s"; f.style.animationDelay=(-Math.random()*10)+"s"; f.style.setProperty("--sway",(Math.random()*60-30)+"px"); f.style.opacity=(0.45+Math.random()*0.55); snow.appendChild(f);} function attach(){ if(!hero.contains(snow)) hero.appendChild(snow); } attach(); setInterval(attach,800); })();
       renderToday();
           syncAdd(expense);
         });
