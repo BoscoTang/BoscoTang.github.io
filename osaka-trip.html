@@ -644,7 +644,7 @@ img{max-width:100%}
       function countdownParts() {
         var diff = Math.max(0, DEPARTURE_MS - Date.now());
         return { days: Math.floor(diff / 86400000), hours: Math.floor((diff % 86400000) / 3600000),
-                 minutes: Math.floor((diff % 3600000) / 60000) };
+                 minutes: Math.floor((diff % 3600000) / 60000), seconds: Math.floor((diff % 60000) / 1000) };
       }
       function renderToday() {
         var today = jstToday();
@@ -655,7 +655,7 @@ img{max-width:100%}
         var cd = countdownParts();
         var heroMain, heroNote;
         if (phase === "before") {
-          heroMain = '距離出發還有 <span class="big tnum" id="cd-days">' + cd.days + '</span> 天 <span class="tnum" id="cd-hours">' + cd.hours + '</span> 小時 <span class="tnum" id="cd-minutes">' + cd.minutes + "</span> 分";
+          heroMain = '距離出發還有 <span class="big tnum" id="cd-days">' + cd.days + '</span> 天 <span class="tnum" id="cd-hours">' + cd.hours + '</span> 小時 <span class="tnum" id="cd-minutes">' + cd.minutes + '</span> 分 <span class="tnum" id="cd-seconds">' + cd.seconds + "</span> 秒";
           heroNote = "12/19（六）02:30 捷星 GK50 桃園機場第1航廈起飛（台北時間），報到截止 01:45；06:00 抵達關西機場（日本時間）";
         } else if (phase === "during") {
           heroMain = esc(focus.label + "・" + focus.title);
@@ -1122,8 +1122,10 @@ img{max-width:100%}
           d.textContent = cd.days;
           document.getElementById("cd-hours").textContent = cd.hours;
           document.getElementById("cd-minutes").textContent = cd.minutes;
+          var sec = document.getElementById("cd-seconds");
+          if (sec) sec.textContent = cd.seconds;
         }
-      }, 30000);
+      }, 1000);
     </script>
   </body>
 </html>
