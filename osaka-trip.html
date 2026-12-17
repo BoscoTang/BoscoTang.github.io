@@ -251,7 +251,7 @@
       @keyframes cdPulse { 0%{transform:scale(1.25);color:#ff5a3c} 100%{transform:scale(1)} }
       @keyframes heroShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
       .hero { background-size:200% 200% !important; animation:heroShift 12s ease infinite; }
-      #cd-days,#cd-hours,#cd-minutes,#cd-seconds { display:inline-block; transition:transform .18s ease; }
+      #cd-days,#cd-hours,#cd-minutes,#cd-seconds { display:inline-block; min-width:1.35em; text-align:center; font-variant-numeric:tabular-nums; transition:transform .18s ease; }
       .cd-tick { animation:cdPulse .45s ease; }
       .cd-bar { height:6px; border-radius:99px; background:rgba(255,255,255,.25); overflow:hidden; margin:10px 0 4px; }
       .cd-bar > div { height:100%; border-radius:99px; background:linear-gradient(90deg,#ffd166,#ff5a3c); transition:width 1s linear; }
