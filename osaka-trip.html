@@ -255,6 +255,11 @@
       .cd-tick { animation:cdPulse .45s ease; }
       .cd-bar { height:6px; border-radius:99px; background:rgba(255,255,255,.25); overflow:hidden; margin:10px 0 4px; }
       .cd-bar > div { height:100%; border-radius:99px; background:linear-gradient(90deg,#ffd166,#ff5a3c); transition:width 1s linear; }
+
+      /* LED one-line countdown */
+      .cd-led { display:inline-flex; align-items:baseline; gap:.35em; background:#05080d; border-radius:14px; padding:.18em .55em; box-shadow:inset 0 0 18px rgba(80,160,255,.25), 0 2px 10px rgba(0,0,0,.35); font-family:"Share Tech Mono","Courier New",monospace; color:#7db8ff; text-shadow:0 0 6px rgba(90,160,255,.95),0 0 18px rgba(90,160,255,.55); letter-spacing:.06em; white-space:nowrap; }
+      .cd-led .cd-unit { font-size:.42em; opacity:.85; letter-spacing:.1em; }
+      .cd-line { white-space:nowrap; }
 </style>
   <style>
 html,body{overflow-x:hidden;max-width:100vw}
@@ -267,7 +272,7 @@ img{max-width:100%}
 .hero h1{font-size:1.25rem}
 .hero h1 .big{font-size:1.75rem}
 </style>
-</head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet"></head>
   <body>
     <main>
       <section id="tab-today" class="stack" aria-label="今日"></section>
@@ -664,7 +669,7 @@ img{max-width:100%}
         var cd = countdownParts();
         var heroMain, heroNote;
         if (phase === "before") {
-          heroMain = '距離出發還有 <span class="big tnum" id="cd-days">' + cd.days + '</span> 天 <span class="tnum" id="cd-hours">' + cd.hours + '</span> 小時 <span class="tnum" id="cd-minutes">' + cd.minutes + '</span> 分 <span class="tnum" id="cd-seconds">' + cd.seconds + "</span> 秒";
+          heroMain = '<span class="cd-line">距離出發 <span class="cd-led"><span id="cd-days">' + cd.days + '</span><span class="cd-unit">天</span><span id="cd-hours">' + String(cd.hours).padStart(2,"0") + '</span>:<span id="cd-minutes">' + String(cd.minutes).padStart(2,"0") + '</span>:<span id="cd-seconds">' + String(cd.seconds).padStart(2,"0") + '</span></span></span>';
           heroNote = "12/19（六）02:30 捷星 GK50 桃園機場第1航廈起飛（台北時間），報到截止 01:45；06:00 抵達關西機場（日本時間）";
         } else if (phase === "during") {
           heroMain = esc(focus.label + "・" + focus.title);
@@ -1129,10 +1134,10 @@ img{max-width:100%}
         var d = document.getElementById("cd-days");
         if (d) {
           d.textContent = cd.days;
-          document.getElementById("cd-hours").textContent = cd.hours;
-          document.getElementById("cd-minutes").textContent = cd.minutes;
+          document.getElementById("cd-hours").textContent = String(cd.hours).padStart(2,"0");
+          document.getElementById("cd-minutes").textContent = String(cd.minutes).padStart(2,"0");
           var sec = document.getElementById("cd-seconds");
-          if (sec) { sec.textContent = cd.seconds; sec.classList.remove("cd-tick"); void sec.offsetWidth; sec.classList.add("cd-tick"); }
+          if (sec) { sec.textContent = String(cd.seconds).padStart(2,"0"); sec.classList.remove("cd-tick"); void sec.offsetWidth; sec.classList.add("cd-tick"); }
           var bar = document.getElementById("cd-progress");
           if (bar) { var total = DEPARTURE_MS - (DEPARTURE_MS - 7*86400000); var pct = Math.min(100, Math.max(0, (1 - (DEPARTURE_MS - Date.now()) / (7*86400000)) * 100)); bar.style.width = pct.toFixed(2) + "%"; }
         }
